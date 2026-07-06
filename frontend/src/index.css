@@ -1,0 +1,33 @@
+
+/* FIX: full height */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Custom Theme */
+body {
+  background-color: #1f3458;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Glass effect */
+.glass {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+
+/* Button */
+.btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: linear-gradient(to right, #123C7A, #0A1F44);
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #00D4FF;
+}

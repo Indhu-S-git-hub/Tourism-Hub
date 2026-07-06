@@ -1,0 +1,71 @@
+# ==========================
+# React / Vite
+# ==========================
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build
+dist/
+dist-ssr/
+build/
+
+# Local environment
+*.local
+
+# ==========================
+# Python / Flask
+# ==========================
+
+# Virtual environments
+.venv/
+venv/
+backend/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Flask instance folder
+instance/
+backend/instance/
+
+# Environment variables
+.env
+
+# Database
+*.db
+*.sqlite3
+
+# ==========================
+# VS Code / IDE
+# ==========================
+
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ==========================
+# Operating System
+# ==========================
+
+.DS_Store
+Thumbs.db
+
+# Visual Studio
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

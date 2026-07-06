@@ -1,0 +1,48 @@
+# ==========================
+# Python / Flask
+# ==========================
+.venv/
+venv/
+**/.venv/
+
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+instance/
+**/instance/
+
+*.db
+*.sqlite3
+
+.env
+
+# ==========================
+# React / Vite
+# ==========================
+node_modules/
+**/node_modules/
+
+dist/
+dist-ssr/
+build/
+
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
