@@ -17,6 +17,7 @@ instance/
 *.sqlite3
 
 .env
+backend/.env
 
 # ==========================
 # React / Vite

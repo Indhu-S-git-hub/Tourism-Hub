@@ -1,9 +1,14 @@
+import os
 import mysql.connector
+from dotenv import load_dotenv
+
+# Load variables from backend/.env
+load_dotenv()
 
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Indhu123@",
-        database="tourism"
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        database=os.getenv("DB_NAME")
     )

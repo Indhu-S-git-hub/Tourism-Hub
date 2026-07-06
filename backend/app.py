@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 import jwt
 import datetime
 from functools import wraps
@@ -30,7 +33,7 @@ CORS(
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///users.db'
 db = SQLAlchemy(app)
 
-SECRET_KEY = "eco_secret_key_123"
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 def token_required(f):
     @wraps(f)
@@ -183,7 +186,7 @@ def get_local_image(category, name):
 
 # ---------------- FETCH PLACES ----------------
 def fetch_and_update_places():
-    API_KEY = "5ae2e3f221c38a28845f05b6d5effb1a1bec6912094712e7654f80e2"
+    API_KEY = os.getenv("OPEN_TRIP_MAP_KEY")
 
     coordinates = [
         (8.0883, 77.5385),
@@ -283,7 +286,7 @@ def eco_live():
             if len(start.strip()) < 3 or len(end.strip()) < 3:
                 return jsonify({"error": "Invalid start/end"}), 400
 
-            OPENCAGE_KEY = "abdd580203f34e5faf07389e559194c1"
+            OPENCAGE_KEY = os.getenv("OPENCAGE_KEY")
 
             def get_coords(place):
                 url = f"https://api.opencagedata.com/geocode/v1/json?q={place}&key={OPENCAGE_KEY}"
@@ -325,7 +328,7 @@ def eco_live():
         carbon = distance * emission.get(mode, 0.192)
 
         # ---------------- AQI ----------------
-        WAQI_TOKEN = "20dd1b3a4e59ef42adfbf2080bc9e42352f78db4"
+        WAQI_TOKEN = os.getenv("WAQI_TOKEN")
         url = f"https://api.waqi.info/feed/geo:{lat};{lon}/?token={WAQI_TOKEN}"
 
         res = requests.get(url).json()
